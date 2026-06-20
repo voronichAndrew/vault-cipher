@@ -1,0 +1,214 @@
+/* Общие переменные для цветовой темы */
+:root {
+    --bg-dark: #0b1120;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-blue: #3b82f6;
+    --accent-hover: #2563eb;
+    
+    /* Цвета безопасности */
+    --color-weak: #ef4444;    /* Красный */
+    --color-medium: #f59e0b;  /* Желтый */
+    --color-strong: #10b981;  /* Зеленый */
+    --color-epic: #8b5cf6;    /* Фиолетовый (для нереально сложных) */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: url('images/bg-pattern.png'); /* Темная сетка, если есть */
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Главная карточка (Glassmorphism) */
+.app-wrapper {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.app-header h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    color: var(--accent-blue);
+    letter-spacing: -1px;
+}
+
+.app-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* Поле вывода пароля */
+.password-display-area {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.output-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+#password-result {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    color: var(--text-main);
+    word-break: break-all;
+    padding-right: 15px;
+}
+
+#btn-copy {
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+#btn-copy:hover {
+    background: var(--accent-hover);
+    transform: scale(1.05);
+}
+
+/* Индикатор надежности */
+.strength-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: #334155;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--color-weak);
+    transition: width 0.4s ease, background-color 0.4s ease;
+    box-shadow: 0 0 10px var(--color-weak);
+}
+
+.security-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Настройки */
+.setting-row {
+    margin-bottom: 25px;
+}
+
+.setting-row label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#length-value {
+    color: var(--accent-blue);
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* Кастомный ползунок */
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    background: #334155;
+    border-radius: 3px;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    margin-top: -7px;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+/* Сетка чекбоксов */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Радио кнопки для режимов */
+.radio-group {
+    display: flex;
+    gap: 20px;
+}
+
+/* Главная кнопка */
+.action-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(90deg, var(--accent-blue), #6366f1);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 25px rgba(59, 130, 246, 0.4);
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 480px) {
+    .checkbox-grid { grid-template-columns: 1fr; }
+    .app-wrapper { padding: 20px; }
+    #password-result { font-size: 18px; }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultCipher | Генератор паролей</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем хакерский моноширинный шрифт и современный шрифт для текста -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <header class="app-header">
+            <h1>VaultCipher</h1>
+            <p>Анализатор уязвимостей и генератор</p>
+        </header>
+
+        <!-- Главный экран с паролем -->
+        <main class="password-display-area">
+            <div class="output-group">
+                <span id="password-result">Генерация...</span>
+                <button id="btn-copy" title="Скопировать пароль">
+                    Копировать
+                </button>
+            </div>
+            
+            <!-- Индикатор силы пароля -->
+            <div class="security-indicator">
+                <div class="strength-bar-bg">
+                    <div id="strength-bar-fill" class="bar-fill"></div>
+                </div>
+                <div class="security-stats">
+                    <span id="crack-time">Время взлома: оцениваем...</span>
+                    <span id="strength-label">Надежность</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Панель настроек -->
+        <section class="settings-panel">
+            <div class="setting-row range-group">
+                <label for="length-slider">Длина пароля: <span id="length-value">16</span></label>
+                <input type="range" id="length-slider" min="6" max="64" value="16">
+            </div>
+
+            <!-- Режимы генерации -->
+            <div class="setting-row mode-group">
+                <label>Режим генерации:</label>
+                <div class="radio-group">
+                    <input type="radio" id="mode-random" name="gen-mode" value="random" checked>
+                    <label for="mode-random">Случайный</label>
+
+                    <input type="radio" id="mode-memorable" name="gen-mode" value="memorable">
+                    <label for="mode-memorable">Читаемый</label>
+                </div>
+            </div>
+
+            <!-- Чекбоксы символов -->
+            <div class="setting-row checkbox-grid">
+                <label class="custom-checkbox">
+                    <input type="checkbox" id="check-upper" checked>
+                    <span class="checkmark"></span> A-Z (Заглавные)
+                </label>
+                <label class="custom-checkbox">
+                    <input type="checkbox" id="check-lower" checked>
+                    <span class="checkmark"></span> a-z (Строчные)
+                </label>
+                <label class="custom-checkbox">
+                    <input type="checkbox" id="check-numbers" checked>
+                    <span class="checkmark"></span> 0-9 (Цифры)
+                </label>
+                <label class="custom-checkbox">
+                    <input type="checkbox" id="check-symbols" checked>
+                    <span class="checkmark"></span> !@#$ (Символы)
+                </label>
+            </div>
+        </section>
+
+        <!-- Кнопка генерации -->
+        <button id="btn-generate" class="action-btn">Сгенерировать новый</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
